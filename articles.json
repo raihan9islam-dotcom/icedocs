@@ -1,2 +1,14 @@
-
-[]
+[
+  {
+    "id": "the-art-of-beginning-again",
+    "cat": "Self-Growth",
+    "title": "The Art of Beginning Again",
+    "titleBn": "আবার নতুন করে শুরু করার শিল্প",
+    "dek": "A new beginning does not require a perfect plan—only the courage to take one honest step.",
+    "dekBn": "নতুন করে শুরু করতে নিখুঁত পরিকল্পনা লাগে না—লাগে একটি সৎ পদক্ষেপ নেওয়ার সাহস।",
+    "author": "IceDocs Editorial",
+    "date": "2026-12-03",
+    "read": "5–6 min",
+    "url": "./articles/first-article.html"
+  }
+]
