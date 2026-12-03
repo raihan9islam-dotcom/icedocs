@@ -1526,6 +1526,14 @@ body i.fa-solid:before,body i.fa-regular:before,body i.fa-brands:before{font-fam
  .home-cinematic-image img,.home-cinematic-image:before,.home-cinematic-image:after,.home-cinematic-title{animation:none!important;opacity:1!important;transform:none!important}
 }
 
+/* IceDocs install-app control */
+.icedocs-install-app{position:fixed;right:22px;bottom:22px;z-index:1200;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:#8b1e1e;color:#fff;font:600 12px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;box-shadow:0 10px 30px rgba(30,15,15,.22);cursor:pointer;transition:transform .2s,background .2s}
+.icedocs-install-app:hover{transform:translateY(-2px);background:#6e1616}
+.icedocs-install-app i{font-size:14px}
+.icedocs-install-app .lang-bn{font-family:'Noto Sans Bengali',sans-serif}
+@media(max-width:760px){.icedocs-install-app{right:14px;bottom:calc(82px + env(safe-area-inset-bottom));padding:12px 15px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.icedocs-install-app{transition:none}}
+
 :root{--ink:#25231f;--muted:#777168;--paper:#faf8f3;--gold:#ad8b55;--line:rgba(91,77,55,.16)}
 body{background:var(--paper)}
 .desktop-sidebar{gap:12px!important}.desktop-sidebar a,.mobile-bottom-nav a{border-radius:16px!important;transition:all .25s ease}.desktop-sidebar a.active,.mobile-bottom-nav a.active{background:rgba(173,139,85,.15)!important;color:#8d6d3e!important}

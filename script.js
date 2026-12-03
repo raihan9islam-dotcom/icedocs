@@ -1671,3 +1671,34 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-nav="library"]'
    };
  }
 })();
+
+/* PWA install prompt and offline registration */
+(function(){
+  const installButton=document.getElementById('icedocsInstallApp');
+  if(!installButton) return;
+  let installPrompt=null;
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  if(isStandalone()) installButton.hidden=true;
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault(); installPrompt=event; installButton.hidden=false;
+  });
+  window.addEventListener('appinstalled',()=>{installButton.hidden=true;installPrompt=null;});
+  installButton.addEventListener('click',async()=>{
+    if(installPrompt){
+      installPrompt.prompt();
+      try{await installPrompt.userChoice;}catch(e){}
+      installPrompt=null;
+      return;
+    }
+    const ua=navigator.userAgent||'';
+    const ios=/iphone|ipad|ipod/i.test(ua);
+    if(ios){
+      alert('IceDocs ইনস্টল করতে Safari-তে Share বোতাম চাপুন, তারপর “Add to Home Screen” নির্বাচন করুন।');
+    }else{
+      alert('ব্রাউজারের address bar-এর পাশে Install আইকন বা মেনু (⋮) থেকে “Install IceDocs” / “Install app” নির্বাচন করুন।');
+    }
+  });
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('IceDocs offline setup:',err)));
+  }
+})();
