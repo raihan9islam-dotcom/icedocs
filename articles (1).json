@@ -1,0 +1,27 @@
+[
+  {
+    "id": "the-art-of-beginning-again",
+    "cat": "Self-Growth",
+    "title": "The Art of Beginning Again",
+    "titleBn": "আবার নতুন করে শুরু করার শিল্প",
+    "dek": "A new beginning does not require a perfect plan—only the courage to take one honest step.",
+    "dekBn": "নতুন করে শুরু করতে নিখুঁত পরিকল্পনা লাগে না—লাগে একটি সৎ পদক্ষেপ নেওয়ার সাহস।",
+    "author": "IceDocs Editorial",
+    "date": "2026-12-03",
+    "read": "5–6 min",
+    "url": "./articles/first-article.html"
+  },
+  {
+    "id": "the-art-of-travelling",
+    "cat": "Travel",
+    "title": "The Art of Travelling",
+    "titleBn": "ভ্রমণের শিল্প",
+    "dek": "Travel is more than reaching a destination. It is an invitation to notice, understand, and become a little more open to the world.",
+    "dekBn": "ভ্রমণ কেবল গন্তব্যে পৌঁছানো নয়। এটি পৃথিবীকে মনোযোগ দিয়ে দেখা, বোঝা এবং নতুনভাবে গ্রহণ করার আমন্ত্রণ।",
+    "author": "IceDocs Editorial",
+    "date": "2026-12-03",
+    "read": "6–7 min",
+    "image": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
+    "url": "./articles/the-art-of-travelling.html"
+  }
+]
