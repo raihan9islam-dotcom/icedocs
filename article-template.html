@@ -236,7 +236,7 @@
   body.reading-mode .layout { grid-template-columns: 1fr; max-width: 760px; padding-top: 1rem; }
   body.reading-mode .right-menu { display: none !important; }
   body.reading-mode .topbar { background: transparent; border-bottom: none; box-shadow: none; position: static; margin-bottom: 1rem; }
-  body.reading-mode .topbar-actions > *:not(.reading-toggle-wrap) { display: none !important; }
+  body.reading-mode .topbar-actions > *:not(.reading-toggle-wrap):not(.mobile-reading-toggle) { display: none !important; }
   body.reading-mode .topbar .logo { display: none; }
   body.reading-mode .topbar { justify-content: flex-end; padding-right: 0; margin-right: 0; }
   body.reading-mode .hero { display: none !important; }
@@ -658,13 +658,58 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
+
+  /* ===== IceDocs mobile reading repair ===== */
+  .logo-tag{display:none!important}
+  .article-wordmark{display:block;width:132px;height:auto;max-height:34px;object-fit:contain}
+  .mobile-reading-toggle{display:none;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink);font:700 .68rem/1 Inter,sans-serif;cursor:pointer;touch-action:manipulation}
+  .mobile-reading-toggle[aria-pressed="true"]{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .reading-toggle-wrap{display:flex}
+  .article-body{max-width:70ch;margin-inline:auto}
+  .article-body p,.article-body li{line-height:1.9;text-align:justify;text-justify:inter-word;overflow-wrap:anywhere}
+  .article-body p{margin:0 0 1.25em}
+  .article-body h2,.article-body h3{max-width:100%;line-height:1.25;margin:2.2em 0 .8em}
+  .right-menu.collapsed{max-height:54px}
+  @media(max-width:640px){
+    body{padding:0 14px!important;font-size:1.05rem!important}
+    .topbar{position:relative!important;top:auto!important;display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px!important;margin:0 -14px!important}
+    .topbar .logo{flex:0 0 auto}
+    .topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:auto!important;flex:1 1 100%;flex-wrap:wrap}
+    .lang-group{order:0}
+    .mobile-reading-toggle{display:inline-flex;order:1}
+    .reading-toggle-wrap{display:none!important}
+    .font-toolbar{order:2;width:auto!important;flex:1 1 100%;margin-top:0!important;justify-content:space-between}
+    .ft-select{max-width:32%!important;min-width:0}
+    .hero{min-height:230px!important;margin-bottom:1.2rem}
+    .hero-content{padding:1.2rem!important}
+    .hero h1{font-size:clamp(1.55rem,7vw,2.1rem)!important;line-height:1.15!important}
+    .hero-dek{font-size:.9rem!important;line-height:1.65!important}
+    .layout{display:flex!important;flex-direction:column!important;gap:14px!important;padding-top:12px!important}
+    .article-col{width:100%!important;min-width:0!important}
+    .right-menu{position:relative!important;top:auto!important;max-height:none!important;width:100%;order:-1;margin:0 0 8px}
+    .right-menu.collapsed{max-height:54px!important}
+    .right-menu .rm-head{padding:10px 12px!important}
+    .right-menu .rm-body{max-height:34vh!important}
+    .right-menu.collapsed .rm-body{max-height:0!important}
+    .hero h1{font-size:clamp(1.8rem,8vw,2.45rem)!important;line-height:1.12!important;letter-spacing:-.035em!important}
+    .hero-dek{font-size:1rem!important;line-height:1.7!important}
+    .hero-meta{flex-wrap:wrap;gap:8px 12px}
+    .article-body{width:100%;max-width:100%;font-size:1.04rem;line-height:1.88!important}
+    .article-body p,.article-body li{font-size:inherit!important;line-height:1.88!important;text-align:justify!important;hyphens:auto;overflow-wrap:anywhere}
+    .article-body img,.article-image{max-width:100%;height:auto}
+    .audio-player-wrap{padding:12px!important;margin-bottom:1.2rem!important}
+    .site-footer{margin:24px -14px 0!important;padding:24px 14px!important}
+    body.reading-mode .topbar{position:relative!important}
+    body.reading-mode .topbar-actions>*:not(.reading-toggle-wrap):not(.mobile-reading-toggle){display:none!important}
+    body.reading-mode .mobile-reading-toggle{display:inline-flex!important}
+  }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <a href="#" class="logo" aria-label="IceDocs home">
-    <span class="logo-name">Ice<span>Docs</span></span>
+    <img class="article-wordmark" src="./icedocs-logo.svg" alt="IceDocs">
     <span class="logo-tag">Thoughts · Feelings</span>
   </a>
   <div class="topbar-actions">
@@ -693,6 +738,8 @@
       </select>
     </div>
 
+    <button class="mobile-reading-toggle" id="mobileReadingToggle" type="button" aria-pressed="false" aria-label="Double-tap to toggle reading mode">Aa <span>Reading</span></button>
+
     <!-- READING MODE TOGGLE (Desktop) -->
     <div class="reading-toggle-wrap">
       <span class="reading-toggle-label">Reading Mode</span>
@@ -715,7 +762,7 @@
   <div class="article-col">
 
     <div class="hero" id="heroSection">
-      <img class="hero-img" src="../images/article-cover.jpg" alt="Article cover image">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85" alt="Article cover image">
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-kicker" id="heroKicker">YOUR CATEGORY · YOUR TOPIC</div>
@@ -823,7 +870,7 @@
   <aside class="right-menu" id="rightMenu" aria-label="Article contents">
     <div class="rm-head">
       <div class="menu-label">Contents</div>
-      <button class="rm-toggle" id="menuToggle" aria-label="Minimize contents" aria-expanded="true" title="Minimize contents">
+      <button class="rm-toggle" id="menuToggle" aria-label="Minimize contents" aria-expanded="false" title="Expand contents">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
     </div>
@@ -837,7 +884,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="#" class="logo"><span class="logo-name">Ice<span>Docs</span></span></a>
+      <a href="#" class="logo"><img class="article-wordmark" src="./icedocs-logo.svg" alt="IceDocs"></a>
       <p>An independent publication of long-form writings on self-growth, family, psychology, neuroscience, and philosophy.</p>
     </div>
     <div class="footer-col">
@@ -1013,6 +1060,7 @@
     langBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.lang === lang); });
     Object.keys(contents).forEach(function(k){ contents[k].classList.toggle('active', k === lang); });
     html.lang = lang;
+    try { localStorage.setItem('icedocs-lang', lang); } catch(e) {}
     updateHero(lang);
     buildMenu(lang);
     setTimeout(function(){ setupSpy(lang); updateProgress(); }, 80);
@@ -1022,9 +1070,14 @@
 
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLanguage(b.dataset.lang); }); });
 
-  updateHero('en');
-  buildMenu('en');
-  setTimeout(function(){ setupSpy('en'); updateProgress(); }, 120);
+  var preferredLang = 'en';
+  try { preferredLang = localStorage.getItem('icedocs-lang') || 'en'; } catch(e) {}
+  if (preferredLang !== 'bn') preferredLang = 'en';
+  html.lang = preferredLang;
+  langBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.lang === preferredLang); });
+  updateHero(preferredLang);
+  buildMenu(preferredLang);
+  setTimeout(function(){ setupSpy(preferredLang); updateProgress(); }, 120);
 
   /* ================= MENU MINIMIZE ================= */
   var rightMenu = document.getElementById('rightMenu');
@@ -1037,7 +1090,7 @@
     menuToggle.setAttribute('title', collapsed ? 'Expand contents' : 'Minimize contents');
     localStorage.setItem('icedocs-menu-collapsed', collapsed ? '1' : '0');
   }
-  if (localStorage.getItem('icedocs-menu-collapsed') === '1') setMenuCollapsed(true);
+  setMenuCollapsed(true);
   menuToggle.addEventListener('click', function(){
     setMenuCollapsed(!rightMenu.classList.contains('collapsed'));
   });
@@ -1089,11 +1142,13 @@
 
   /* ================= READING MODE ================= */
   var readingModeToggle = document.getElementById('readingModeToggle');
-  var isReadingMode = localStorage.getItem('icedocs-reading-mode') === '1';
+  var mobileReadingButton = document.getElementById('mobileReadingToggle');
+  var isReadingMode = false;
 
   function setReadingMode(on){
     document.body.classList.toggle('reading-mode', on);
     if (readingModeToggle) readingModeToggle.checked = on;
+    if (mobileReadingButton) mobileReadingButton.setAttribute('aria-pressed', String(on));
     localStorage.setItem('icedocs-reading-mode', on ? '1' : '0');
     
     if (on && rightMenu) setMenuCollapsed(true);
@@ -1105,26 +1160,24 @@
   
   setReadingMode(isReadingMode);
 
-  /* ================= DOUBLE TAP / DOUBLE CLICK FOR READING MODE ================= */
-  var lastTouchTime = 0;
-  document.addEventListener('touchend', function(e) {
-    var currentTime = new Date().getTime();
-    var tapLength = currentTime - lastTouchTime;
-    if (tapLength < 300 && tapLength > 0) {
-      if (!e.target.closest('button, a, input, select, textarea, .ai-panel')) {
+  /* Mobile: require a deliberate double-tap on the dedicated Reading button.
+     * Desktop: the existing switch remains a normal one-click control. */
+  if (mobileReadingButton) {
+    var readingTapTimer = null;
+    mobileReadingButton.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      if (readingTapTimer) {
+        clearTimeout(readingTapTimer);
+        readingTapTimer = null;
         setReadingMode(!document.body.classList.contains('reading-mode'));
+      } else {
+        readingTapTimer = setTimeout(function(){ readingTapTimer = null; }, 320);
       }
-      lastTouchTime = 0;
-    } else {
-      lastTouchTime = currentTime;
-    }
-  }, {passive: true});
-
-  document.addEventListener('dblclick', function(e) {
-    if (!e.target.closest('button, a, input, select, textarea, .ai-panel')) {
-      setReadingMode(!document.body.classList.contains('reading-mode'));
-    }
-  });
+    }, {passive:false});
+    mobileReadingButton.addEventListener('click', function(e) {
+      if (e.detail === 0) setReadingMode(!document.body.classList.contains('reading-mode'));
+    });
+  }
 
   /* ================= AUDIO PLAYER ================= */
   var synth = window.speechSynthesis;

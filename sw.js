@@ -1,6 +1,13 @@
-const CACHE_NAME = 'icedocs-pwa-v2';
+const CACHE_NAME = 'icedocs-pwa-v3';
 const BASE = self.registration.scope;
-const CORE_FILES = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'articles.json', BASE + 'icedocs-icon-192.png', BASE + 'icedocs-icon-512.png', BASE + 'apple-touch-icon.png'];
+const CORE_FILES = [
+  BASE, BASE + 'index.html', BASE + 'style.css', BASE + 'script.js',
+  BASE + 'manifest.webmanifest', BASE + 'articles.json', BASE + 'icedocs-logo.svg',
+  BASE + 'icedocs-icon-192.png', BASE + 'icedocs-icon-512.png', BASE + 'apple-touch-icon.png',
+  BASE + 'images/author-mira-sen.webp', BASE + 'images/author-arman-rahman.webp',
+  BASE + 'images/author-nadia-karim.webp', BASE + 'images/author-rafi-ahmed.webp',
+  BASE + 'images/author-leena-das.webp', BASE + 'images/author-samir-chowdhury.webp'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

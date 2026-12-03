@@ -15,6 +15,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="IceDocs">
   <link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
   <link rel="icon" type="image/png" sizes="192x192" href="./icedocs-icon-192.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
@@ -27,7 +28,6 @@
 
 
 
-<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
   <div class="container">
     <div class="masthead">
       <a class="brand" href="#/" onclick="showHome(event)" aria-label="IceDocs home">
-        <span class="brand-name">Ice<span>Docs</span></span>
+        <img class="icedocs-wordmark" src="./icedocs-logo.svg" alt="IceDocs">
         <span class="brand-tag">Thoughts · Feelings · Writing</span>
       </a>
       <div class="searchwrap" id="searchwrap">
@@ -274,17 +274,18 @@
         <h2><span class="lang-en">Ideas deserve more than a headline.</span><span class="lang-bn">একটি ধারণা শিরোনামের চেয়েও বেশি মনোযোগের দাবি রাখে।</span></h2>
         <p><span class="lang-en">IceDocs is a place for thoughtful reading, careful research and clear explanations. We publish writings that help readers understand people, ideas and the world with greater depth.</span><span class="lang-bn">IceDocs মনোযোগ দিয়ে পড়া, যত্নসহকারে তথ্য অনুসন্ধান এবং সহজভাবে ব্যাখ্যা করার একটি জায়গা। মানুষ, ধারণা ও পৃথিবীকে আরও গভীরভাবে বুঝতে সাহায্য করে—এমন লেখা এখানে প্রকাশ করা হয়।</span></p>
       </div>
-      <section class="founder-profile">
-        <div class="founder-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1000&q=85&auto=format&fit=crop" alt="Temporary editorial portrait placeholder; replace with the founder’s own portrait"></div>
-        <div class="founder-copy"><span class="eyebrow">THE PERSON BEHIND THE PAGES</span><h2>One curious mind. A lifelong practice of asking better questions.</h2><p class="founder-role">Founder · Editor · Essayist</p><p>IceDocs is shaped by an independent editor who believes thoughtful writing can make complicated ideas feel human and approachable. The work moves between psychology, philosophy, culture and the small observations that give everyday life its meaning.</p><p class="founder-note">A note from the editor: “I want this to feel less like a feed to scroll and more like a quiet room to think in.”</p><div class="founder-contact" aria-label="Contact the founder"><span class="eyebrow">CONTACT THE EDITOR</span><div class="founder-contact-links"><a href="mailto:" aria-label="Email the editor"><i class="fa-regular fa-envelope"></i><span class="lang-en">Email</span><span class="lang-bn">ইমেইল</span></a><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i>Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i>Facebook</a></div></div></div>
+      <section class="about-editorial-intro">
+        <span class="eyebrow">THE PEOPLE BEHIND THE IDEAS</span>
+        <h2><span class="lang-en">Different minds. A shared curiosity.</span><span class="lang-bn">ভিন্ন চিন্তা, একসঙ্গে জানার কৌতূহল।</span></h2>
+        <p><span class="lang-en">Meet the editorial profile concepts that represent the range of subjects IceDocs hopes to explore. These are fictional sample contributors and their portraits are AI-generated, not real staff biographies.</span><span class="lang-bn">IceDocs যে নানা বিষয়ে লিখতে চায়, এই নমুনা লেখক-প্রোফাইলগুলো তার প্রতিনিধিত্ব করে। এগুলো কাল্পনিক নমুনা; ছবিগুলো AI দিয়ে তৈরি, বাস্তব কর্মীর পরিচয় নয়।</span></p>
       </section>
-      <section class="more-minds"><div class="more-minds-head"><div><span class="eyebrow">A WIDER CONVERSATION</span><h2>More Minds</h2><p>These six profiles are illustrative editorial concepts, not confirmed contributors; names and portraits can be replaced with the real writers when they join.</p></div><span class="contributor-count">06 voices</span></div><div class="minds-grid">
-        <button type="button" class="mind-card mind-open" data-mind="0" aria-label="View Dr. Mira Sen profile"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80&auto=format&fit=crop" alt="Portrait of a woman contributor"><div><h3>Dr. Mira Sen</h3><span>Psychology · Human behaviour</span><p>Explores how attention, emotion and relationships shape ordinary decisions.</p></div></button>
-        <button type="button" class="mind-card mind-open" data-mind="1" aria-label="View Arman Rahman profile"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80&auto=format&fit=crop" alt="Portrait of a man contributor"><div><h3>Arman Rahman</h3><span>Philosophy · Ethics</span><p>Writes about meaning, responsibility and the questions that resist easy answers.</p></div></button>
-        <button type="button" class="mind-card mind-open" data-mind="2" aria-label="View Nadia Karim profile"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80&auto=format&fit=crop" alt="Portrait of a woman contributor"><div><h3>Nadia Karim</h3><span>Culture · Society</span><p>Looks at how communities, traditions and modern life influence one another.</p></div></button>
-        <button type="button" class="mind-card mind-open" data-mind="3" aria-label="View Rafi Ahmed profile"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80&auto=format&fit=crop" alt="Portrait of a man contributor"><div><h3>Rafi Ahmed</h3><span>Science · Neuroscience</span><p>Translates research on the brain, sleep and learning into clear, useful writing.</p></div></button>
-        <button type="button" class="mind-card mind-open" data-mind="4" aria-label="View Leena Das profile"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&q=80&auto=format&fit=crop" alt="Portrait of a woman contributor"><div><h3>Leena Das</h3><span>Art · Visual culture</span><p>Considers the ways images, colour and creative practice help us see differently.</p></div></button>
-        <button type="button" class="mind-card mind-open" data-mind="5" aria-label="View Samir Chowdhury profile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&q=80&auto=format&fit=crop" alt="Portrait of a man contributor"><div><h3>Samir Chowdhury</h3><span>Personal writings · Work</span><p>Writes reflective pieces about craft, ambition, habit and the texture of daily life.</p></div></button>
+      <section class="more-minds"><div class="more-minds-head"><div><span class="eyebrow">A WIDER CONVERSATION</span><h2><span class="lang-en">Writers &amp; Minds</span><span class="lang-bn">লেখক ও চিন্তাজগৎ</span></h2><p><span class="lang-en">Illustrative profiles · AI-generated portraits · Fictional contributors</span><span class="lang-bn">নমুনা প্রোফাইল · AI-তৈরি প্রতিকৃতি · কাল্পনিক লেখক</span></p></div><span class="contributor-count"><span class="lang-en">06 voices</span><span class="lang-bn">৬টি প্রোফাইল</span></span></div><div class="minds-grid">
+        <button type="button" class="mind-card mind-open" data-mind="0" aria-label="View Dr. Mira Sen profile"><img src="./images/author-mira-sen.webp" alt="Fictional South Asian editorial contributor portrait" loading="lazy"><div><h3><span class="lang-en">Dr. Mira Sen</span><span class="lang-bn">ড. মীরা সেন</span></h3><span><span class="lang-en">Psychology · Human behaviour</span><span class="lang-bn">মনোবিজ্ঞান · মানব আচরণ</span></span><p><span class="lang-en">Explores how attention, emotion and relationships shape ordinary decisions.</span><span class="lang-bn">মনোযোগ, আবেগ ও সম্পর্ক কীভাবে দৈনন্দিন সিদ্ধান্তকে প্রভাবিত করে, তা অনুসন্ধান করেন।</span></p></div></button>
+        <button type="button" class="mind-card mind-open" data-mind="1" aria-label="View Arman Rahman profile"><img src="./images/author-arman-rahman.webp" alt="Fictional South Asian editorial contributor portrait" loading="lazy"><div><h3><span class="lang-en">Arman Rahman</span><span class="lang-bn">আরমান রহমান</span></h3><span><span class="lang-en">Philosophy · Ethics</span><span class="lang-bn">দর্শন · নৈতিকতা</span></span><p><span class="lang-en">Writes about meaning, responsibility and the questions that resist easy answers.</span><span class="lang-bn">জীবনের অর্থ, দায়িত্ব ও সহজ উত্তরে ধরা দেয় না—এমন প্রশ্ন নিয়ে লেখেন।</span></p></div></button>
+        <button type="button" class="mind-card mind-open" data-mind="2" aria-label="View Nadia Karim profile"><img src="./images/author-nadia-karim.webp" alt="Fictional South Asian editorial contributor portrait" loading="lazy"><div><h3><span class="lang-en">Nadia Karim</span><span class="lang-bn">নাদিয়া করিম</span></h3><span><span class="lang-en">Culture · Society</span><span class="lang-bn">সংস্কৃতি · সমাজ</span></span><p><span class="lang-en">Looks at how communities, traditions and modern life influence one another.</span><span class="lang-bn">সমাজ, ঐতিহ্য ও আধুনিক জীবন কীভাবে একে অপরকে প্রভাবিত করে, তা তুলে ধরেন।</span></p></div></button>
+        <button type="button" class="mind-card mind-open" data-mind="3" aria-label="View Rafi Ahmed profile"><img src="./images/author-rafi-ahmed.webp" alt="Fictional South Asian editorial contributor portrait" loading="lazy"><div><h3><span class="lang-en">Rafi Ahmed</span><span class="lang-bn">রাফি আহমেদ</span></h3><span><span class="lang-en">Science · Neuroscience</span><span class="lang-bn">বিজ্ঞান · স্নায়ুবিজ্ঞান</span></span><p><span class="lang-en">Translates research on the brain, sleep and learning into clear, useful writing.</span><span class="lang-bn">মস্তিষ্ক, ঘুম ও শেখা নিয়ে গবেষণাকে সহজ ও কার্যকর লেখায় উপস্থাপন করেন।</span></p></div></button>
+        <button type="button" class="mind-card mind-open" data-mind="4" aria-label="View Leena Das profile"><img src="./images/author-leena-das.webp" alt="Fictional South Asian editorial contributor portrait" loading="lazy"><div><h3><span class="lang-en">Leena Das</span><span class="lang-bn">লীনা দাস</span></h3><span><span class="lang-en">Art · Visual culture</span><span class="lang-bn">শিল্প · দৃশ্যসংস্কৃতি</span></span><p><span class="lang-en">Considers the ways images, colour and creative practice help us see differently.</span><span class="lang-bn">ছবি, রং ও সৃজনশীল চর্চা কীভাবে নতুনভাবে দেখতে শেখায়, তা ভাবেন।</span></p></div></button>
+        <button type="button" class="mind-card mind-open" data-mind="5" aria-label="View Samir Chowdhury profile"><img src="./images/author-samir-chowdhury.webp" alt="Fictional South Asian editorial contributor portrait" loading="lazy"><div><h3><span class="lang-en">Samir Chowdhury</span><span class="lang-bn">সামির চৌধুরী</span></h3><span><span class="lang-en">Personal writings · Work</span><span class="lang-bn">ব্যক্তিগত লেখা · কাজ</span></span><p><span class="lang-en">Writes reflective pieces about craft, ambition, habit and the texture of daily life.</span><span class="lang-bn">দক্ষতা, উচ্চাকাঙ্ক্ষা, অভ্যাস ও প্রতিদিনের জীবনের অভিজ্ঞতা নিয়ে লেখেন।</span></p></div></button>
       </div></section>
       <div class="mind-modal" id="mindModal" aria-hidden="true"><div class="mind-modal-backdrop" data-mind-close></div><section class="mind-modal-panel" role="dialog" aria-modal="true" aria-labelledby="mindModalName"><button class="mind-modal-close" type="button" data-mind-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button><div id="mindModalContent"></div></section></div>
       <div class="about-grid">
@@ -385,7 +386,7 @@
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div class="name">Ice<span>Docs</span></div>
+        <img class="icedocs-wordmark" src="./icedocs-logo.svg" alt="IceDocs">
         <p><span class="lang-en">An independent publication of long-form writings on self-growth, marriage, painting, psychology, neuroscience, and philosophy.</span><span class="lang-bn">আত্ম-বিকাশ, দাম্পত্য, চিত্রকলা, মনোবিজ্ঞান, নিউরোসায়েন্স এবং দর্শন নিয়ে দীর্ঘ প্রবন্ধের একটি স্বাধীন প্রকাশনা।</span></p>
         <div class="socials">
           <a class="s-yt" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>

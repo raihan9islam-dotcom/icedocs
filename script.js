@@ -1,3 +1,4 @@
+
 /* ============================================================
    DATA
    ============================================================ */
@@ -147,7 +148,7 @@ function render() {
     hero.innerHTML = `
       <a class="hero-lead" href="${esc(lead.url || ('#/article/' + lead.id))}" onclick="showArticle(event,'${lead.id}')" aria-label="Open featured writing">
         <div class="home-feature-title"><span class="eyebrow">THE EDITOR'S SELECTION</span><h2><span class="lang-en">${esc(lead.title)}</span><span class="lang-bn">${esc(lead.titleBn)}</span></h2></div>
-        <figure class="hero-fig"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=90&auto=format&fit=crop" alt="A calm forest path in soft morning light" loading="eager" width="1600" height="650"></figure>
+        <figure class="hero-fig"><img src="${esc(lead.image || './images/editorial-cover.jpg')}" alt="${esc(lead.title)}" loading="eager" width="1600" height="650" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85'"></figure>
       </a>`;
     hero.style.display = '';
   } else {
@@ -1362,15 +1363,29 @@ function init() {
 
 loadArticles().then(init);
 
+;
+
 const mindProfiles = [
- {name:'Dr. Mira Sen',field:'Psychology · Human behaviour',education:'PhD in Psychology · Sample profile',bio:'Explores attention, emotion and relationships, translating behavioural research into humane everyday insight.',social:['instagram','linkedin','envelope'],articles:[]},
- {name:'Arman Rahman',field:'Philosophy · Ethics',education:'MA in Philosophy · Sample profile',bio:'Writes about meaning, responsibility and questions that resist easy answers.',social:['linkedin','twitter','envelope'],articles:[]},
- {name:'Nadia Karim',field:'Culture · Society',education:'MA in Cultural Studies · Sample profile',bio:'Studies how communities, traditions and modern life influence one another.',social:['instagram','linkedin','envelope'],articles:[]},
- {name:'Rafi Ahmed',field:'Science · Neuroscience',education:'MSc in Neuroscience · Sample profile',bio:'Makes research on the brain, sleep and learning accessible to curious readers.',social:['linkedin','twitter','envelope'],articles:[]},
- {name:'Leena Das',field:'Art · Visual culture',education:'MA in Art History · Sample profile',bio:'Considers how images, colour and creative practice change the way we see.',social:['instagram','linkedin','envelope'],articles:[]},
- {name:'Samir Chowdhury',field:'Personal writing · Work',education:'BA in Literature · Sample profile',bio:'Writes reflective pieces about craft, ambition, habit and everyday life.',social:['linkedin','facebook','envelope'],articles:[]}
+ {name:'Dr. Mira Sen',nameBn:'ড. মীরা সেন',field:'Psychology · Human behaviour',fieldBn:'মনোবিজ্ঞান · মানব আচরণ',education:'Fictional sample profile',bio:'Explores attention, emotion and relationships, translating behavioural research into humane everyday insight.',bioBn:'মনোযোগ, আবেগ ও সম্পর্ক নিয়ে গবেষণাকে মানবিক ও দৈনন্দিন জীবনের উপযোগী করে তুলে ধরেন।',social:['instagram','linkedin','envelope']},
+ {name:'Arman Rahman',nameBn:'আরমান রহমান',field:'Philosophy · Ethics',fieldBn:'দর্শন · নৈতিকতা',education:'Fictional sample profile',bio:'Writes about meaning, responsibility and questions that resist easy answers.',bioBn:'জীবনের অর্থ, দায়িত্ব ও সহজ উত্তরে ধরা দেয় না—এমন প্রশ্ন নিয়ে লেখেন।',social:['linkedin','twitter','envelope']},
+ {name:'Nadia Karim',nameBn:'নাদিয়া করিম',field:'Culture · Society',fieldBn:'সংস্কৃতি · সমাজ',education:'Fictional sample profile',bio:'Studies how communities, traditions and modern life influence one another.',bioBn:'সমাজ, ঐতিহ্য ও আধুনিক জীবন কীভাবে একে অপরকে প্রভাবিত করে, তা অনুসন্ধান করেন।',social:['instagram','linkedin','envelope']},
+ {name:'Rafi Ahmed',nameBn:'রাফি আহমেদ',field:'Science · Neuroscience',fieldBn:'বিজ্ঞান · স্নায়ুবিজ্ঞান',education:'Fictional sample profile',bio:'Makes research on the brain, sleep and learning accessible to curious readers.',bioBn:'মস্তিষ্ক, ঘুম ও শেখা নিয়ে গবেষণাকে সহজ ভাষায় পাঠকের কাছে পৌঁছে দেন।',social:['linkedin','twitter','envelope']},
+ {name:'Leena Das',nameBn:'লীনা দাস',field:'Art · Visual culture',fieldBn:'শিল্প · দৃশ্যসংস্কৃতি',education:'Fictional sample profile',bio:'Considers how images, colour and creative practice change the way we see.',bioBn:'ছবি, রং ও সৃজনশীল চর্চা কীভাবে আমাদের দেখার দৃষ্টিভঙ্গি বদলায়, তা ভাবেন।',social:['instagram','linkedin','envelope']},
+ {name:'Samir Chowdhury',nameBn:'সামির চৌধুরী',field:'Personal writing · Work',fieldBn:'ব্যক্তিগত লেখা · কাজ',education:'Fictional sample profile',bio:'Writes reflective pieces about craft, ambition, habit and everyday life.',bioBn:'দক্ষতা, উচ্চাকাঙ্ক্ষা, অভ্যাস ও দৈনন্দিন জীবন নিয়ে মননশীল লেখা লেখেন।',social:['linkedin','facebook','envelope']}
 ];
-function openMind(index){const m=mindProfiles[index];if(!m)return;const img=document.querySelector(`[data-mind="${index}"] img`)?.src||'';const topicMap=[['Psychology'],['Philosophy'],['Marriage'],['Neuroscience'],['Painting'],['Self-Growth']];const writings=ARTICLES.filter(a=>topicMap[index].includes(a.cat)).slice(0,5);document.getElementById('mindModalContent').innerHTML=`<div class="mind-modal-profile"><img src="${img}" alt="${m.name}"><div><span class="eyebrow">CONTRIBUTOR PROFILE</span><h2 id="mindModalName">${m.name}</h2><p class="mind-field">${m.field}</p><p>${m.bio}</p><p class="mind-education"><b>Education</b><br>${m.education}</p><div class="mind-social">${m.social.map(x=>`<a href="${x==='envelope'?'mailto:?subject=IceDocs%20Contributor%20Enquiry':'#'}" aria-label="${x}" ${x!=='envelope'?'onclick="event.preventDefault();"':''}>${x==='envelope'?'<i class="fa-solid fa-envelope"></i>':`<i class="fa-brands fa-${x}"></i>`}</a>`).join('')}</div></div></div><div class="mind-writings"><h3>Writings by ${m.name.split(' ')[0]}</h3>${writings.length?writings.map(a=>`<a href="${a.url||'#/article/'+a.id}" onclick="showArticle(event,'${a.id}');closeMind()"><span>${a.title}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`).join(''):'<p>Contributor writing samples will appear here when their work is added to IceDocs.</p>'}</div>`;const modal=document.getElementById('mindModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
+function openMind(index){
+ const m=mindProfiles[index]; if(!m)return;
+ const bn=document.documentElement.lang==='bn';
+ const name=bn?m.nameBn:m.name;
+ const field=bn?m.fieldBn:m.field;
+ const bio=bn?m.bioBn:m.bio;
+ const img=document.querySelector(`[data-mind="${index}"] img`)?.src||'';
+ const topicMap=[['Psychology'],['Philosophy'],['Marriage'],['Neuroscience'],['Painting'],['Self-Growth']];
+ const writings=ARTICLES.filter(a=>topicMap[index].includes(a.cat)).slice(0,5);
+ document.getElementById('mindModalContent').innerHTML=`<div class="mind-modal-profile"><img src="${img}" alt="${name}"><div><span class="eyebrow">${bn?'নমুনা লেখক-প্রোফাইল':'ILLUSTRATIVE CONTRIBUTOR PROFILE'}</span><h2 id="mindModalName">${name}</h2><p class="mind-field">${field}</p><p>${bio}</p><p class="mind-education"><b>${bn?'প্রোফাইল নোট':'Profile note'}</b><br>${bn?'এটি একটি কাল্পনিক নমুনা প্রোফাইল; বাস্তব লেখক বা কর্মীর পরিচয় নয়।':'This is a fictional sample profile, not a real writer or staff biography.'}</p><div class="mind-social">${m.social.map(x=>`<a href="${x==='envelope'?'mailto:?subject=IceDocs%20Contributor%20Enquiry':'#'}" aria-label="${x}" ${x!=='envelope'?'onclick="event.preventDefault();"':''}>${x==='envelope'?'<i class="fa-solid fa-envelope"></i>':`<i class="fa-brands fa-${x}"></i>`}</a>`).join('')}</div></div></div><div class="mind-writings"><h3>${bn?name+'-এর লেখা': 'Writings by '+m.name.split(' ')[0]}</h3>${writings.length?writings.map(a=>`<a href="${a.url||'#/article/'+a.id}" onclick="showArticle(event,'${a.id}');closeMind()"><span>${bn?a.titleBn:a.title}</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`).join(''):`<p>${bn?'এই লেখকের লেখা যুক্ত হলে এখানে দেখা যাবে।':'Contributor writing samples will appear here when their work is added to IceDocs.'}</p>`}</div>`;
+ const modal=document.getElementById('mindModal');
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+}
 
 const INFO_PAGES = {
   'editorial-policy': {
@@ -1435,6 +1450,8 @@ function escapeNote(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function deleteNote(i){const a=JSON.parse(localStorage.getItem('icedocs-reading-notes')||'[]');a.splice(i,1);localStorage.setItem('icedocs-reading-notes',JSON.stringify(a));loadNotes();}
 document.addEventListener('submit',e=>{if(e.target.id!=='noteForm')return;e.preventDefault();const title=document.getElementById('noteTitle').value.trim();const body=document.getElementById('noteBody').value.trim();if(!body)return;const notes=JSON.parse(localStorage.getItem('icedocs-reading-notes')||'[]');notes.unshift({title,body,date:new Date().toISOString()});localStorage.setItem('icedocs-reading-notes',JSON.stringify(notes));e.target.reset();loadNotes();});
 document.addEventListener('click',e=>{if(e.target.closest('[data-nav="library"]')||e.target.closest('a[href="#/library"]'))setTimeout(loadNotes,0);});document.addEventListener('DOMContentLoaded',loadNotes);setTimeout(loadNotes,300);
+
+;
 
 (function(){
  const $id=id=>document.getElementById(id);
@@ -1524,6 +1541,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-nav="library"]'
  const theme=(()=>{try{return localStorage.getItem('icedocs-theme')||'light'}catch(e){return 'light'}})();
  document.documentElement.setAttribute('data-theme',theme);
 })();
+
+;
 
 (function(){
   const root=document.documentElement;
@@ -1627,6 +1646,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-nav="library"]'
   setTimeout(localizeDom,300);
 })();
 
+;
+
 (function(){
  const topicBn={
   'Self-Growth':'আত্ম-উন্নয়ন','Marriage':'বিবাহ ও সম্পর্ক','Painting':'চিত্রকলা',
@@ -1672,7 +1693,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-nav="library"]'
  }
 })();
 
-/* PWA install prompt and offline registration */
+;
+
 (function(){
   const installButton=document.getElementById('icedocsInstallApp');
   if(!installButton) return;
