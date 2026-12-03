@@ -23,5 +23,18 @@
     "read": "6–7 min",
     "image": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80",
     "url": "./articles/the-art-of-travelling.html"
+  },
+  {
+    "id": "the-quiet-science-of-sleep",
+    "cat": "Wellbeing",
+    "title": "The Quiet Science of Sleep",
+    "titleBn": "ঘুমের নীরব বিজ্ঞান",
+    "dek": "Sleep is not lost time. It is an essential rhythm through which the brain and body recover, learn, and prepare for another day.",
+    "dekBn": "ঘুম নষ্ট হওয়া সময় নয়। এটি এমন এক অপরিহার্য ছন্দ, যার মাধ্যমে মস্তিষ্ক ও শরীর পুনরুদ্ধার হয়, শেখে এবং নতুন দিনের জন্য প্রস্তুত হয়।",
+    "author": "IceDocs Editorial",
+    "date": "2026-12-03",
+    "read": "10–12 min",
+    "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+    "url": "./articles/the-quiet-science-of-sleep.html"
   }
 ]
